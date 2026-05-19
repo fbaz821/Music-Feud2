@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Music Feud – the_dailygroove_</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Exo+2:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: transparent;
+    font-family: 'Exo 2', sans-serif;
+    overflow: hidden;
+    width: 1920px;
+    height: 1080px;
+    position: relative;
+    user-select: none;
+  }
+
+  :root {
+    --gold: #FFD700;
+    --gold2: #FFA500;
+    --green: #00FF88;
+    --red: #FF4455;
+    --white: #FFFFFF;
+    --glass: rgba(255,255,255,0.0);
+    --glass-border: rgba(255,255,255,0.0);
+    --glass-strong: rgba(255,255,255,0.0);
+    /* Neon cycling colors */
+    --neon1: #ff00ff;
+    --neon2: #00ffff;
+    --neon3: #ff0099;
+    --neon4: #00ff88;
+    --neon5: #ff6600;
+    --neon6: #7700ff;
+  }
+
+  /* ── NEON COLOR CYCLE ANIMATIONS ── */
+  @keyframes neonCycleText {
+    0%   { color: #ff00ff; text-shadow: 0 0 18px #ff00ff, 0 0 40px #ff00ff44; }
+    17%  { color: #00ffff; text-shadow: 0 0 18px #00ffff, 0 0 40px #00ffff44; }
+    34%  { color: #ff0099; text-shadow: 0 0 18px #ff0099, 0 0 40px #ff009944; }
+    51%  { color: #00ff88; text-shadow: 0 0 18px #00ff88, 0 0 40px #00ff8844; }
+    68%  { color: #ffaa00; text-shadow: 0 0 18px #ffaa00, 0 0 40px #ffaa0044; }
+    85%  { color: #aa00ff; text-shadow: 0 0 18px #aa00ff, 0 0 40px #aa00ff44; }
+    100% { color: #ff00ff; text-shadow: 0 0 18px #ff00ff, 0 0 40px #ff00ff44; }
+  }
+
+  @keyframes neonCycleBorder {
+    0%   { border-color: #ff00ff; box-shadow: 0 0 10px #ff00ff44, inset 0 0 10px #ff00ff11; }
+    17%  { border-color: #00ffff; box-shadow: 0 0 10px #00ffff44, inset 0 0 10px #00ffff11; }
+    34%  { border-color: #ff0099; box-shadow: 0 0 10px #ff009944, inset 0 0 10px #ff009911; }
+    51%  { border-color: #00ff88; box-shadow: 0 0 10px #00ff8844, inset 0 0 10px #00ff8811; }
+    68%  { border-color: #ffaa00; box-shadow: 0 0 10px #ffaa0044, inset 0 0 10px #ffaa0011; }
+    85%  { border-color: #aa00ff; box-shadow: 0 0 10px #aa00ff44, inset 0 0 10px #aa00ff11; }
+    100% { border-color: #ff00ff; box-shadow: 0 0 10px #ff00ff44, inset 0 0 10px #ff00ff11; }
+  }
+
+  @keyframes neonCycleGlow {
+    0%   { color: #ff00ff88; }
+    17%  { color: #00ffff88; }
+    34%  { color: #ff009988; }
+    51%  { color: #00ff8888; }
+    68%  { color: #ffaa0088; }
+    85%  { color: #aa00ff88; }
+    100% { color: #ff00ff88; }
+  }
+
+  @keyframes neonRevealBorder {
+    0%   { border-color: #00ff88; box-shadow: 0 0 14px #00ff8866, inset 0 0 8px #00ff8822; }
+    25%  { border-color: #00ffff; box-shadow: 0 0 14px #00ffff66, inset 0 0 8px #00ffff22; }
+    50%  { border-color: #ff00ff; box-shadow: 0 0 14px #ff00ff66, inset 0 0 8px #ff00ff22; }
+    75%  { border-color: #ffaa00; box-shadow: 0 0 14px #ffaa0066, inset 0 0 8px #ffaa0022; }
+    100% { border-color: #00ff88; box-shadow: 0 0 14px #00ff8866, inset 0 0 8px #00ff8822; }
+  }
+
+  @keyframes neonCycleTopBar {
+    0%   { background: linear-gradient(90deg, transparent, #ff00ff, #00ffff, transparent); }
+    25%  { background: linear-gradient(90deg, transparent, #00ffff, #ff0099, transparent); }
+    50%  { background: linear-gradient(90deg, transparent, #ff0099, #00ff88, transparent); }
+    75%  { background: linear-gradient(90deg, transparent, #00ff88, #aa00ff, transparent); }
+    100% { background: linear-gradient(90deg, transparent, #ff00ff, #00ffff, transparent); }
+  }
+
+  .hidden { display: none !important; }
+  .visible { display: flex !important; }
+
+  /* ── MAIN OVERLAY PANEL ── */
+  #overlay {
+    position: absolute;
+    left: 50%;
+    top: 50px;
+    transform: translateX(-50%);
+    width: 860px;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    animation: slideDown 0.5s cubic-bezier(.22,1,.36,1) both;
+  }
+
+  @keyframes slideDown {
+    from { opacity:0; transform: translateX(-50%) translateY(-30px); }
+    to   { opacity:1; transform: translateX(-50%) translateY(0); }
+  }
+
+  /* ── HEADER REMOVED ── */
+
+  /* ── QUESTION CARD ── */
+  #question-card {
+    width: 100%;
+    background: transparent;
+    border: 1.5px solid #ff00ff;
+    border-radius: 18px;
+    padding: 28px 36px;
+    position: relative;
+    overflow: hidden;
+    animation: neonCycleBorder 6s linear infinite;
+  }
+
+  #question-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    animation: neonCycleTopBar 6s linear infinite;
+  }
+
+  #q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+
+  #q-category {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    background: transparent;
+    border: 1px solid currentColor;
+    padding: 4px 14px;
+    border-radius: 20px;
+    animation: neonCycleText 6s linear infinite;
+    animation-delay: -1s;
+  }
+
+  #q-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+    animation: neonCycleGlow 6s linear infinite;
+    animation-delay: -2s;
+  }
+
+  #q-points-badge {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    background: transparent;
+    border: 1px solid currentColor;
+    padding: 4px 14px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+    animation: neonCycleText 6s linear infinite;
+    animation-delay: -3s;
+  }
+
+  #question-text {
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.35;
+    margin-bottom: 22px;
+    animation: neonCycleText 8s linear infinite;
+    animation-delay: -0.5s;
+  }
+
+  /* ── ANSWERS GRID ── */
+  #answers-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .answer-slot {
+    background: transparent;
+    border: 1px solid #ff00ff;
+    border-radius: 10px;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    transition: all 0.35s ease;
+    animation: neonCycleBorder 6s linear infinite;
+  }
+
+  /* stagger each slot's animation phase */
+  .answer-slot:nth-child(1) { animation-delay: 0s; }
+  .answer-slot:nth-child(2) { animation-delay: -1s; }
+  .answer-slot:nth-child(3) { animation-delay: -2s; }
+  .answer-slot:nth-child(4) { animation-delay: -3s; }
+  .answer-slot:nth-child(5) { animation-delay: -4s; }
+  .answer-slot:nth-child(6) { animation-delay: -5s; }
+
+  .answer-slot.revealed {
+    background: transparent;
+    animation: neonRevealBorder 3s linear infinite;
+  }
+
+  @keyframes revealPop {
+    from { transform: scale(0.95); opacity: 0.5; }
+    to   { transform: scale(1); opacity: 1; }
+  }
+
+  .answer-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    min-width: 22px;
+    animation: neonCycleGlow 6s linear infinite;
+  }
+
+  .answer-slot.revealed .answer-num {
+    animation: neonCycleText 3s linear infinite;
+  }
+
+  .answer-text {
+    flex: 1;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    animation: neonCycleGlow 6s linear infinite;
+    animation-delay: -1s;
+  }
+
+  .answer-slot.revealed .answer-text {
+    letter-spacing: 0.5px;
+    text-transform: none;
+    animation: neonCycleText 3s linear infinite;
+  }
+
+  .answer-pts {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    display: none;
+    animation: neonCycleText 3s linear infinite;
+    animation-delay: -0.5s;
+  }
+
+  .answer-slot.revealed .answer-pts {
+    display: block;
+  }
+
+  .answer-who {
+    font-size: 12px;
+    font-weight: 700;
+    display: none;
+    animation: neonCycleText 3s linear infinite;
+    animation-delay: -1.5s;
+  }
+
+  .answer-slot.revealed .answer-who {
+    display: block;
+  }
+
+  /* ── SCOREBOARD ── */
+  #scoreboard {
+    position: absolute;
+    right: 30px;
+    top: 50px;
+    width: 280px;
+    background: transparent;
+    border: 1.5px solid #00ffff;
+    backdrop-filter: blur(4px);
+    border-radius: 16px;
+    padding: 16px 0 12px;
+    display: none;
+    flex-direction: column;
+    animation: neonCycleBorder 6s linear infinite;
+    animation-delay: -2s;
+  }
+
+  #scoreboard-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 3px;
+    text-align: center;
+    margin-bottom: 12px;
+    padding: 0 16px;
+    padding-bottom: 10px;
+    animation: neonCycleText 6s linear infinite;
+    border-bottom: 1px solid currentColor;
+  }
+
+  #scores-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 0 12px;
+    max-height: 420px;
+    overflow: hidden;
+  }
+
+  .score-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    background: transparent;
+  }
+
+  .score-row:nth-child(1) { background: transparent; }
+  .score-row:nth-child(2) { background: transparent; }
+  .score-row:nth-child(3) { background: transparent; }
+
+  .score-rank {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    color: rgba(255,255,255,0.4);
+    min-width: 22px;
+    text-align: center;
+  }
+
+  .score-row:nth-child(1) .score-rank { animation: neonCycleText 4s linear infinite 0s; }
+  .score-row:nth-child(2) .score-rank { animation: neonCycleText 4s linear infinite -1s; }
+  .score-row:nth-child(3) .score-rank { animation: neonCycleText 4s linear infinite -2s; }
+
+  .score-name {
+    flex: 1;
+    font-size: 15px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.9);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .score-pts {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    animation: neonCycleText 6s linear infinite;
+  }
+
+  /* ── STATUS BAR ── */
+  #status-bar {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: transparent;
+    border: 1px solid #00ffff;
+    border-radius: 40px;
+    padding: 10px 28px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    display: none;
+    animation: fadeIn 0.3s ease, neonCycleBorder 4s linear infinite, neonCycleText 4s linear infinite;
+  }
+
+  @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+
+  /* ── COMMAND GUIDE ── */
+  #cmd-guide {
+    position: absolute;
+    left: 30px;
+    top: 50px;
+    width: 240px;
+    background: transparent;
+    border: 1.5px solid #aa00ff;
+    border-radius: 16px;
+    padding: 16px;
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    animation: neonCycleBorder 6s linear infinite;
+    animation-delay: -4s;
+  }
+
+  #cmd-guide-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 3px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 8px;
+    animation: neonCycleText 6s linear infinite;
+    animation-delay: -4s;
+  }
+
+  .cmd-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .cmd-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px;
+    min-width: 95px;
+    letter-spacing: 1px;
+    animation: neonCycleText 6s linear infinite;
+    animation-delay: -3s;
+  }
+
+  .cmd-desc {
+    font-size: 12px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.4;
+  }
+
+  /* ── WINNER BANNER ── */
+  #winner-banner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 700px;
+    background: transparent;
+    border: 2px solid #ff00ff;
+    border-radius: 24px;
+    padding: 40px 50px;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    text-align: center;
+    animation: winnerPop 0.6s cubic-bezier(.22,1,.36,1) both, neonCycleBorder 3s linear infinite;
+  }
+
+  @keyframes winnerPop {
+    from { transform: translate(-50%, -50%) scale(0.8); opacity: 0; }
+    to   { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  }
+
+  #winner-banner::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    animation: neonCycleTopBar 3s linear infinite;
+  }
+
+  #winner-emoji { font-size: 60px; }
+  #winner-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 5px;
+    animation: neonCycleText 3s linear infinite;
+  }
+  #winner-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    letter-spacing: 4px;
+    line-height: 1;
+    animation: neonCycleText 3s linear infinite;
+    animation-delay: -1s;
+  }
+  #winner-score {
+    font-size: 22px;
+    font-weight: 700;
+    animation: neonCycleText 3s linear infinite;
+    animation-delay: -1.5s;
+  }
+
+  /* ── RULES PANEL ── */
+  /* ── RULES PANEL ── */
+  #rules-panel {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    background: transparent;
+    border: 1.5px solid #00ffff;
+    border-radius: 20px;
+    padding: 32px 36px;
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+    animation: fadeIn 0.3s ease, neonCycleBorder 5s linear infinite;
+  }
+
+  #rules-panel h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 4px;
+    text-align: center;
+    margin-bottom: 4px;
+    animation: neonCycleText 5s linear infinite;
+  }
+
+  .rule-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .rule-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    min-width: 28px;
+    animation: neonCycleText 5s linear infinite;
+  }
+
+  .rule-text {
+    font-size: 15px;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.5;
+  }
+
+  /* ── CORRECT ANSWER FLASH ── */
+  #correct-flash {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 90px;
+    letter-spacing: 6px;
+    display: none;
+    pointer-events: none;
+    animation: flashAnim 1.2s ease forwards, neonCycleText 0.5s linear infinite;
+  }
+
+  @keyframes flashAnim {
+    0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.7); }
+    30%  { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+    70%  { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+  }
+
+  /* ── STREAK BADGE ── */
+  #streak-badge {
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+    background: transparent;
+    border: 1px solid #ffaa00;
+    border-radius: 20px;
+    padding: 5px 20px;
+    display: none;
+    animation: neonCycleBorder 3s linear infinite, neonCycleText 3s linear infinite;
+  }
+
+  /* ── CONTROLS (host only – admin bar) ── */
+  #admin-bar {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    max-width: 520px;
+    justify-content: flex-end;
+  }
+
+  .admin-btn {
+    font-family: 'Exo 2', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(0,0,0,0.65);
+    color: rgba(255,255,255,0.8);
+    transition: all 0.2s;
+  }
+  .admin-btn:hover { background: rgba(255,255,255,0.1); color: #fff; }
+  .admin-btn.gold { border-color: var(--gold); color: var(--gold); }
+  .admin-btn.green { border-color: var(--green); color: var(--green); }
+  .admin-btn.red { border-color: var(--red); color: var(--red); }
+
+  /* ── IDLE SCREEN ── */
+  #idle-screen {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.65);
+    border: 1.5px solid rgba(255,215,0,0.3);
+    backdrop-filter: blur(20px);
+    border-radius: 14px;
+    padding: 14px 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  #idle-screen .idle-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 3px;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  #idle-screen .idle-cmd {
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 1px;
+  }
+
+  #idle-screen .idle-cmd span {
+    color: var(--green);
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+
+<!-- ── IDLE ── hidden, nothing shows until !feud -->
+<div id="idle-screen" style="display:none!important;">
+  <div class="idle-logo">🎵 MUSIC FEUD</div>
+  <div class="idle-cmd">Type <span>!feud</span> to start · <span>!rules</span> for how to play · <span>!scores</span> for leaderboard</div>
+</div>
+
+<!-- ── STREAK ── -->
+<div id="streak-badge">🔥 <span id="streak-txt"></span></div>
+
+<!-- ── CMD GUIDE (left panel) ── -->
+<div id="cmd-guide">
+  <div id="cmd-guide-title">⌨ COMMANDS</div>
+  <div class="cmd-row"><span class="cmd-label">!feud</span><span class="cmd-desc">Start a new Music Feud round</span></div>
+  <div class="cmd-row"><span class="cmd-label">!guess [ans]</span><span class="cmd-desc">Submit your answer (e.g. !guess Michael Jackson)</span></div>
+  <div class="cmd-row"><span class="cmd-label">!scores</span><span class="cmd-desc">Show the leaderboard</span></div>
+  <div class="cmd-row"><span class="cmd-label">!rules</span><span class="cmd-desc">Show the rules panel</span></div>
+  <div class="cmd-row"><span class="cmd-label">!skip</span><span class="cmd-desc">Skip to next question (host only)</span></div>
+  <div class="cmd-row"><span class="cmd-label">!reveal</span><span class="cmd-desc">Reveal all answers (host only)</span></div>
+  <div class="cmd-row"><span class="cmd-label">!end</span><span class="cmd-desc">End the game & show winner</span></div>
+  <div class="cmd-row"><span class="cmd-label">!reset</span><span class="cmd-desc">Full reset, clear scores</span></div>
+</div>
+
+<!-- ── MAIN OVERLAY ── -->
+<div id="overlay">
+  <div id="question-card">
+    <div id="q-meta">
+      <div id="q-category">Category</div>
+      <div id="q-number">Q 0 / 150</div>
+      <div id="q-points-badge">0 PTS</div>
+    </div>
+    <div id="question-text">Question text here</div>
+    <div id="answers-grid"></div>
+  </div>
+</div>
+
+<!-- ── SCOREBOARD (right) ── -->
+<div id="scoreboard">
+  <div id="scoreboard-title">🏆 LEADERBOARD</div>
+  <div id="scores-list"></div>
+</div>
+
+<!-- ── STATUS BAR (bottom center) ── -->
+<div id="status-bar"></div>
+
+<!-- ── RULES PANEL ── -->
+<div id="rules-panel">
+  <h2>🎵 HOW TO PLAY</h2>
+  <div class="rule-item"><span class="rule-num">1</span><span class="rule-text">Type <strong>!feud</strong> in chat to start a new question round.</span></div>
+  <div class="rule-item"><span class="rule-num">2</span><span class="rule-text">Each question has multiple correct answers worth different point values.</span></div>
+  <div class="rule-item"><span class="rule-num">3</span><span class="rule-text">Type <strong>!guess [your answer]</strong> to submit. E.g. <em>!guess Beyoncé</em></span></div>
+  <div class="rule-item"><span class="rule-num">4</span><span class="rule-text">First person to guess each correct answer wins those points. No repeats!</span></div>
+  <div class="rule-item"><span class="rule-num">5</span><span class="rule-text">Answers are revealed one by one as chat guesses them correctly.</span></div>
+  <div class="rule-item"><span class="rule-num">6</span><span class="rule-text">The person with the most points at the end wins the game crown 👑</span></div>
+  <div class="rule-item"><span class="rule-num">7</span><span class="rule-text">Type <strong>!scores</strong> anytime to see the leaderboard. Good luck!</span></div>
+</div>
+
+<!-- ── WINNER BANNER ── -->
+<div id="winner-banner">
+  <div id="winner-emoji">👑</div>
+  <div id="winner-label">🎉 GAME WINNER 🎉</div>
+  <div id="winner-name">PLAYERNAME</div>
+  <div id="winner-score">0 POINTS</div>
+</div>
+
+<!-- ── CORRECT FLASH ── -->
+<div id="correct-flash">CORRECT!</div>
+
+<!-- ── ADMIN BAR ── -->
+<div id="admin-bar">
+  <button class="admin-btn gold" onclick="cmdFeud()">▶ START (!feud)</button>
+  <button class="admin-btn green" onclick="cmdReveal()">✓ REVEAL ALL</button>
+  <button class="admin-btn" onclick="cmdSkip()">⏭ SKIP</button>
+  <button class="admin-btn" onclick="cmdScores()">📊 SCORES</button>
+  <button class="admin-btn" onclick="cmdRules()">📋 RULES</button>
+  <button class="admin-btn" onclick="cmdEnd()">🏆 END GAME</button>
+  <button class="admin-btn red" onclick="cmdReset()">↺ RESET</button>
+  <button class="admin-btn" onclick="simGuess()">🎮 SIM GUESS</button>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// 150 MUSIC FEUD QUESTIONS
+// ═══════════════════════════════════════════════════════════
+const ALL_QUESTIONS = [
+  // ── R&B ──
+  { cat:"R&B", q:"Name a song by Usher from the 2000s.", pts:[50,40,30,20,10], answers:["Yeah!","Confessions","Burn","My Boo","U Got It Bad"], found:[] },
+  { cat:"R&B", q:"Name a female R&B artist who dominated the 90s.", pts:[50,40,30,20,10], answers:["Aaliyah","TLC","SWV","Mary J Blige","Brandy"], found:[] },
+  { cat:"R&B", q:"Name a classic R&B duo or group.", pts:[50,40,30,20,10], answers:["Boyz II Men","TLC","En Vogue","Jodeci","Destiny's Child"], found:[] },
+  { cat:"R&B", q:"Name a song by Beyoncé.", pts:[50,40,30,20,10,5], answers:["Crazy in Love","Single Ladies","Halo","Lemonade","Formation","Irreplaceable"], found:[] },
+  { cat:"R&B", q:"Name a song by Alicia Keys.", pts:[50,40,30,20,10], answers:["Fallin","No One","If I Ain't Got You","Girl on Fire","Empire State of Mind"], found:[] },
+  { cat:"R&B", q:"Name a song from the 'New Jack Swing' era.", pts:[50,40,30,20,10], answers:["Rump Shaker","My Prerogative","Motownphilly","Poison","I Like the Way"], found:[] },
+  { cat:"R&B", q:"Name an artist who collaborated with R. Kelly.", pts:[50,40,30,20,10], answers:["Jay-Z","Celine Dion","Michael Jackson","Nas","Aaliyah"], found:[] },
+  { cat:"R&B", q:"Name a song by Mary J Blige.", pts:[50,40,30,20,10], answers:["Real Love","Family Affair","Not Gon Cry","Be Without You","I'm Goin Down"], found:[] },
+  { cat:"R&B", q:"Name an R&B song about heartbreak.", pts:[50,40,30,20,10], answers:["Shoulda Put a Ring on It","Don't Wanna Be a Player","How Could You","Waterfalls","Creep"], found:[] },
+  { cat:"R&B", q:"Name a Destiny's Child song.", pts:[50,40,30,20,10], answers:["Survivor","Say My Name","Bootylicious","Independent Women","Jumpin Jumpin"], found:[] },
+  { cat:"R&B", q:"Name a song by H.E.R.", pts:[50,40,30,20], answers:["Focus","Best Part","Could've Been","Damage"], found:[] },
+  { cat:"R&B", q:"Name a song by Bruno Mars.", pts:[50,40,30,20,10], answers:["Uptown Funk","Just the Way You Are","Locked Out of Heaven","Treasure","That's What I Like"], found:[] },
+  { cat:"R&B", q:"Name a slow jam from the 90s.", pts:[50,40,30,20,10], answers:["I'll Make Love to You","End of the Road","Before I Let You Go","All My Life","Give Me One Reason"], found:[] },
+
+  // ── HIP HOP ──
+  { cat:"Hip Hop", q:"Name a Jay-Z album.", pts:[50,40,30,20,10], answers:["The Blueprint","Reasonable Doubt","4:44","Vol 3","The Black Album"], found:[] },
+  { cat:"Hip Hop", q:"Name a song from Kanye West's 'College Dropout' album.", pts:[50,40,30,20,10], answers:["Through the Wire","Jesus Walks","All Falls Down","Family Business","Get Em High"], found:[] },
+  { cat:"Hip Hop", q:"Name an artist from Wu-Tang Clan.", pts:[50,40,30,20,10], answers:["RZA","Method Man","Ghostface","Raekwon","ODB"], found:[] },
+  { cat:"Hip Hop", q:"Name a female rapper from the 90s or 2000s.", pts:[50,40,30,20,10], answers:["Lil Kim","Missy Elliott","Foxy Brown","MC Lyte","Eve"], found:[] },
+  { cat:"Hip Hop", q:"Name a classic Notorious B.I.G. song.", pts:[50,40,30,20,10], answers:["Juicy","Big Poppa","Mo Money Mo Problems","Hypnotize","One More Chance"], found:[] },
+  { cat:"Hip Hop", q:"Name a Kendrick Lamar album.", pts:[50,40,30,20,10], answers:["DAMN","To Pimp a Butterfly","Good Kid","Section 80","Mr Morale"], found:[] },
+  { cat:"Hip Hop", q:"Name a Drake hit from the 2010s.", pts:[50,40,30,20,10], answers:["God's Plan","Hotline Bling","One Dance","Started From the Bottom","In My Feelings"], found:[] },
+  { cat:"Hip Hop", q:"Name a hip hop hit by Missy Elliott.", pts:[50,40,30,20,10], answers:["Work It","Get Ur Freak On","Lose Control","Hot Boyz","One Minute Man"], found:[] },
+  { cat:"Hip Hop", q:"Name an East Coast rapper.", pts:[50,40,30,20,10], answers:["Jay-Z","Nas","Biggie","LL Cool J","DMX"], found:[] },
+  { cat:"Hip Hop", q:"Name a West Coast rapper.", pts:[50,40,30,20,10], answers:["Snoop Dogg","Dr Dre","Ice Cube","Tupac","Kendrick Lamar"], found:[] },
+  { cat:"Hip Hop", q:"Name a Lil Wayne mixtape or album.", pts:[50,40,30,20,10], answers:["Tha Carter III","No Ceilings","Dedication","Rebirth","Tha Carter V"], found:[] },
+  { cat:"Hip Hop", q:"Name a song that samples a classic soul record.", pts:[50,40,30,20,10], answers:["Can I Kick It","Passin Me By","Gold Digger","Juicy","They Reminisce Over You"], found:[] },
+  { cat:"Hip Hop", q:"Name an OutKast song.", pts:[50,40,30,20,10], answers:["Hey Ya","Rosa Parks","Ms Jackson","Elevators","International Players Anthem"], found:[] },
+  { cat:"Hip Hop", q:"Name a song by Cardi B.", pts:[50,40,30,20,10], answers:["Bodak Yellow","WAP","I Like It","Money","Press"], found:[] },
+  { cat:"Hip Hop", q:"Name a famous freestyle rap battle rapper.", pts:[50,40,30,20,10], answers:["Eminem","Jay-Z","Biggie","Canibus","Juice"], found:[] },
+  { cat:"Hip Hop", q:"Name a rap duo.", pts:[50,40,30,20,10], answers:["Eric B and Rakim","Gang Starr","Pete Rock and CL Smooth","UGK","Clipse"], found:[] },
+
+  // ── RAP ──
+  { cat:"Rap", q:"Name an Eminem album.", pts:[50,40,30,20,10], answers:["The Slim Shady LP","The Marshall Mathers LP","Encore","Recovery","Kamikaze"], found:[] },
+  { cat:"Rap", q:"Name a song from 2Pac's 'All Eyez on Me'.", pts:[50,40,30,20,10], answers:["California Love","How Do U Want It","I Ain't Mad at Cha","2 of Amerikaz Most Wanted","Picture Me Rollin"], found:[] },
+  { cat:"Rap", q:"Name a Snoop Dogg song.", pts:[50,40,30,20,10], answers:["Drop It Like Its Hot","Gin and Juice","Beautiful","Who Am I","Young Wild and Free"], found:[] },
+  { cat:"Rap", q:"Name a rap song that crossed over to pop radio.", pts:[50,40,30,20,10], answers:["Ice Ice Baby","Jump","Gangsta's Paradise","Gettin Jiggy With It","U Can't Touch This"], found:[] },
+  { cat:"Rap", q:"Name a current rap artist from Atlanta.", pts:[50,40,30,20,10], answers:["21 Savage","Lil Baby","Gunna","Future","Young Thug"], found:[] },
+  { cat:"Rap", q:"Name a Nas album.", pts:[50,40,30,20,10], answers:["Illmatic","It Was Written","Stillmatic","God's Son","King's Disease"], found:[] },
+  { cat:"Rap", q:"Name a rapper who went to jail and came back bigger.", pts:[50,40,30,20,10], answers:["Lil Wayne","Jay-Z","DMX","Gucci Mane","T.I."], found:[] },
+  { cat:"Rap", q:"Name a rapper from Houston, Texas.", pts:[50,40,30,20,10], answers:["Travis Scott","Bun B","Scarface","UGK","Megan Thee Stallion"], found:[] },
+  { cat:"Rap", q:"Name a classic rap intro or skit.", pts:[50,40,30,20,10], answers:["Shook Ones Intro","Juicy Intro","Nuthin But a G Thang Intro","Stan Intro","Purple Pills Skit"], found:[] },
+  { cat:"Rap", q:"Name a rapper known for storytelling.", pts:[50,40,30,20,10], answers:["Nas","Jay-Z","Slick Rick","Big L","Ghostface Killah"], found:[] },
+  { cat:"Rap", q:"Name a rap song from the 80s.", pts:[50,40,30,20,10], answers:["Rapper's Delight","The Message","Fight the Power","It Takes Two","Push It"], found:[] },
+  { cat:"Rap", q:"Name a Megan Thee Stallion song.", pts:[50,40,30,20,10], answers:["Savage","Hot Girl Summer","WAP","Body","Girls in the Hood"], found:[] },
+
+  // ── OLD SCHOOL ──
+  { cat:"Old School", q:"Name a classic hip hop track from the 80s.", pts:[50,40,30,20,10], answers:["Rapper's Delight","The Message","Planet Rock","Walk This Way","Push It"], found:[] },
+  { cat:"Old School", q:"Name a Run-DMC song.", pts:[50,40,30,20,10], answers:["Walk This Way","It's Tricky","Rock Box","My Adidas","King of Rock"], found:[] },
+  { cat:"Old School", q:"Name an old school DJ or producer.", pts:[50,40,30,20,10], answers:["DJ Kool Herc","Grandmaster Flash","DJ Premier","Pete Rock","DJ Jazzy Jeff"], found:[] },
+  { cat:"Old School", q:"Name a classic LL Cool J song.", pts:[50,40,30,20,10], answers:["I Need Love","Rock the Bells","Going Back to Cali","Mama Said Knock You Out","Doin It"], found:[] },
+  { cat:"Old School", q:"Name a song by Public Enemy.", pts:[50,40,30,20,10], answers:["Fight the Power","Don't Believe the Hype","Black Steel","Welcome to the Terrordome","911 Is a Joke"], found:[] },
+  { cat:"Old School", q:"Name an old school B-Boy move.", pts:[50,40,30,20,10], answers:["Windmill","Headspin","Freeze","Flare","Toprock"], found:[] },
+  { cat:"Old School", q:"Name a classic DJ Jazzy Jeff and Fresh Prince song.", pts:[50,40,30,20], answers:["Summertime","Parents Just Don't Understand","Boom Shake the Room","Gettin Jiggy"], found:[] },
+  { cat:"Old School", q:"Name an MC known for battling.", pts:[50,40,30,20,10], answers:["LL Cool J","Kool Moe Dee","Busy Bee","Roxanne Shante","Slick Rick"], found:[] },
+  { cat:"Old School", q:"Name a classic boom bap album.", pts:[50,40,30,20,10], answers:["Illmatic","Ready to Die","Enter the Wu-Tang","The Low End Theory","Midnight Marauders"], found:[] },
+  { cat:"Old School", q:"Name a Tribe Called Quest song.", pts:[50,40,30,20,10], answers:["Can I Kick It","Electric Relaxation","Award Tour","Check the Rhime","Scenario"], found:[] },
+  { cat:"Old School", q:"Name a classic rap beef.", pts:[50,40,30,20], answers:["Biggie vs Tupac","Jay-Z vs Nas","Drake vs Meek Mill","50 Cent vs Ja Rule"], found:[] },
+  { cat:"Old School", q:"Name a legendary rap label from the 90s.", pts:[50,40,30,20,10], answers:["Death Row","Bad Boy","Roc-A-Fella","Def Jam","Interscope"], found:[] },
+
+  // ── MOTOWN ──
+  { cat:"Motown", q:"Name a Motown artist.", pts:[50,40,30,20,10,5], answers:["Stevie Wonder","Marvin Gaye","Diana Ross","The Temptations","The Jackson 5","The Four Tops"], found:[] },
+  { cat:"Motown", q:"Name a classic Stevie Wonder album.", pts:[50,40,30,20,10], answers:["Songs in the Key of Life","Innervisions","Talking Book","Fulfillingness First Finale","Hotter than July"], found:[] },
+  { cat:"Motown", q:"Name a Marvin Gaye song.", pts:[50,40,30,20,10], answers:["What's Going On","Sexual Healing","Let's Get It On","Mercy Mercy Me","I Heard It Through the Grapevine"], found:[] },
+  { cat:"Motown", q:"Name a Diana Ross hit.", pts:[50,40,30,20,10], answers:["Ain't No Mountain High Enough","I'm Coming Out","Endless Love","Reach Out and Touch","Chain Reaction"], found:[] },
+  { cat:"Motown", q:"Name a song by The Temptations.", pts:[50,40,30,20,10], answers:["My Girl","Papa Was a Rolling Stone","Just My Imagination","Ball of Confusion","Get Ready"], found:[] },
+  { cat:"Motown", q:"Name a Motown dance move or style.", pts:[50,40,30,20], answers:["The Temptation Walk","The Robot","The Shuffle","Hitsville Soul"], found:[] },
+  { cat:"Motown", q:"Name a Jackson 5 song.", pts:[50,40,30,20,10], answers:["I Want You Back","ABC","I'll Be There","The Love You Save","Never Can Say Goodbye"], found:[] },
+  { cat:"Motown", q:"Name a Four Tops classic.", pts:[50,40,30,20,10], answers:["I Can't Help Myself","Reach Out I'll Be There","Bernadette","Standing in the Shadows of Love","Baby I Need Your Loving"], found:[] },
+  { cat:"Motown", q:"Name a Smokey Robinson song.", pts:[50,40,30,20,10], answers:["Tears of a Clown","Being with You","Tracks of My Tears","Cruisin","You've Really Got a Hold on Me"], found:[] },
+  { cat:"Motown", q:"Name a female Motown group.", pts:[50,40,30,20,10], answers:["The Supremes","Martha and the Vandellas","The Marvellettes","The Velvelettes","Gladys Knight and the Pips"], found:[] },
+  { cat:"Motown", q:"Name a song produced by Berry Gordy era Motown.", pts:[50,40,30,20,10], answers:["My Girl","Superstition","Dancing in the Street","Stop in the Name of Love","Ain't No Mountain High Enough"], found:[] },
+  { cat:"Motown", q:"Name a hit by Gladys Knight and the Pips.", pts:[50,40,30,20,10], answers:["Midnight Train to Georgia","I Heard It Through the Grapevine","Neither One of Us","Best Thing That Ever Happened to Me","If I Were Your Woman"], found:[] },
+  { cat:"Motown", q:"Name a Commodores song.", pts:[50,40,30,20,10], answers:["Brick House","Easy","Three Times a Lady","Nightshift","Lady You Bring Me Up"], found:[] },
+
+  // ── MICHAEL JACKSON ──
+  { cat:"Michael Jackson", q:"Name a Michael Jackson song from the 'Thriller' album.", pts:[50,40,30,20,10], answers:["Thriller","Billie Jean","Beat It","Wanna Be Startin Somethin","Human Nature"], found:[] },
+  { cat:"Michael Jackson", q:"Name a Michael Jackson dance move.", pts:[50,40,30,20,10], answers:["Moonwalk","Robot","Toe Stand","Anti-gravity Lean","Running Man"], found:[] },
+  { cat:"Michael Jackson", q:"Name a Michael Jackson song from the 'Bad' album.", pts:[50,40,30,20,10], answers:["Bad","Man in the Mirror","The Way You Make Me Feel","Smooth Criminal","Dirty Diana"], found:[] },
+  { cat:"Michael Jackson", q:"Name a Michael Jackson music video.", pts:[50,40,30,20,10], answers:["Thriller","Black or White","Remember the Time","Earth Song","You Rock My World"], found:[] },
+  { cat:"Michael Jackson", q:"Name a classic Jackson 5 hit that MJ sang lead on.", pts:[50,40,30,20], answers:["I Want You Back","ABC","I'll Be There","The Love You Save"], found:[] },
+  { cat:"Michael Jackson", q:"Name a Michael Jackson song that hit #1.", pts:[50,40,30,20,10], answers:["Billie Jean","Don't Stop Til You Get Enough","Rock with You","Black or White","You Are Not Alone"], found:[] },
+  { cat:"Michael Jackson", q:"Name a Michael Jackson collaboration.", pts:[50,40,30,20,10], answers:["Say Say Say","The Girl Is Mine","What More Can I Give","I Just Can't Stop Loving You","Scream"], found:[] },
+  { cat:"Michael Jackson", q:"Name a song from MJ's 'Off the Wall' album.", pts:[50,40,30,20,10], answers:["Rock with You","Don't Stop Til You Get Enough","Off the Wall","She's Out of My Life","Girlfriend"], found:[] },
+  { cat:"Michael Jackson", q:"Name a MJ song with a famous intro.", pts:[50,40,30,20,10], answers:["Wanna Be Startin Somethin","Thriller","Remember the Time","Beat It","Smooth Criminal"], found:[] },
+  { cat:"Michael Jackson", q:"Name a word associated with Michael Jackson.", pts:[50,40,30,20,10], answers:["Moonwalk","Glove","Neverland","Jheri curl","Pepsi"], found:[] },
+
+  // ── CLASSIC SOUL ──
+  { cat:"Classic Soul", q:"Name a song by Aretha Franklin.", pts:[50,40,30,20,10], answers:["Respect","Natural Woman","Chain of Fools","Think","I Say a Little Prayer"], found:[] },
+  { cat:"Classic Soul", q:"Name a James Brown song.", pts:[50,40,30,20,10], answers:["I Got You","Get Up Sex Machine","Papa's Got a Brand New Bag","Super Bad","Living in America"], found:[] },
+  { cat:"Classic Soul", q:"Name a Sam Cooke song.", pts:[50,40,30,20,10], answers:["A Change Is Gonna Come","Wonderful World","Twistin the Night Away","Chain Gang","Bring It on Home"], found:[] },
+  { cat:"Classic Soul", q:"Name a classic soul label other than Motown.", pts:[50,40,30,20,10], answers:["Stax","Atlantic","Chess","Philadelphia International","Volt"], found:[] },
+  { cat:"Classic Soul", q:"Name an Otis Redding song.", pts:[50,40,30,20,10], answers:["Sittin on the Dock of the Bay","Try a Little Tenderness","Respect","I've Been Loving You","These Arms of Mine"], found:[] },
+  { cat:"Classic Soul", q:"Name a Wilson Pickett song.", pts:[50,40,30,20,10], answers:["Mustang Sally","In the Midnight Hour","Funky Broadway","Land of 1000 Dances","634-5789"], found:[] },
+  { cat:"Classic Soul", q:"Name an Isaac Hayes song or album.", pts:[50,40,30,20,10], answers:["Shaft","Theme from Shaft","By the Time I Get to Phoenix","Walk on By","Never Can Say Goodbye"], found:[] },
+  { cat:"Classic Soul", q:"Name a Curtis Mayfield song.", pts:[50,40,30,20,10], answers:["Superfly","Move On Up","Pusherman","Freddie's Dead","People Get Ready"], found:[] },
+  { cat:"Classic Soul", q:"Name a classic soul Christmas song.", pts:[50,40,30,20,10], answers:["Please Come Home for Christmas","Merry Christmas Baby","This Christmas","Santa Claus Go Straight to the Ghetto","Another Saturday Night"], found:[] },
+
+  // ── FUNK ──
+  { cat:"Funk", q:"Name a Parliament/Funkadelic song.", pts:[50,40,30,20,10], answers:["Flash Light","Give Up the Funk","One Nation Under a Groove","Atomic Dog","Knee Deep"], found:[] },
+  { cat:"Funk", q:"Name a George Clinton project or alias.", pts:[50,40,30,20], answers:["Parliament","Funkadelic","P-Funk All Stars","Bootsy's Rubber Band"], found:[] },
+  { cat:"Funk", q:"Name a Prince song.", pts:[50,40,30,20,10], answers:["Purple Rain","Kiss","When Doves Cry","Little Red Corvette","Sign o the Times"], found:[] },
+  { cat:"Funk", q:"Name a Sly and the Family Stone song.", pts:[50,40,30,20,10], answers:["Everyday People","Thank You","Hot Fun in the Summertime","Family Affair","Dance to the Music"], found:[] },
+  { cat:"Funk", q:"Name a Rick James song.", pts:[50,40,30,20,10], answers:["Super Freak","Give It to Me Baby","Mary Jane","17","Fire and Desire"], found:[] },
+
+  // ── CONTEMPORARY ──
+  { cat:"Contemporary", q:"Name a song by The Weeknd.", pts:[50,40,30,20,10], answers:["Blinding Lights","Starboy","Can't Feel My Face","Save Your Tears","Earned It"], found:[] },
+  { cat:"Contemporary", q:"Name a Rihanna album.", pts:[50,40,30,20,10], answers:["Rated R","Good Girl Gone Bad","Unapologetic","Anti","Talk That Talk"], found:[] },
+  { cat:"Contemporary", q:"Name a song by SZA.", pts:[50,40,30,20,10], answers:["Good Days","Kill Bill","Shirt","Broken Clocks","Love Galore"], found:[] },
+  { cat:"Contemporary", q:"Name a song by Frank Ocean.", pts:[50,40,30,20,10], answers:["Thinkin Bout You","Novacane","Nikes","Chanel","Pink Matter"], found:[] },
+  { cat:"Contemporary", q:"Name a song by Lizzo.", pts:[50,40,30,20,10], answers:["Truth Hurts","Good as Hell","About Damn Time","Juice","Rumors"], found:[] },
+  { cat:"Contemporary", q:"Name a song by Chance the Rapper.", pts:[50,40,30,20,10], answers:["No Problem","Blessings","Same Drugs","Angels","Cocoa Butter Kisses"], found:[] },
+  { cat:"Contemporary", q:"Name a J. Cole song.", pts:[50,40,30,20,10], answers:["No Role Modelz","Love Yourz","Work Out","Middle Child","MIDDLE CHILD"], found:[] },
+  { cat:"Contemporary", q:"Name a Tyler the Creator song.", pts:[50,40,30,20,10], answers:["See You Again","Earfquake","IFHY","Yonkers","New Magic Wand"], found:[] },
+  { cat:"Contemporary", q:"Name a Childish Gambino song.", pts:[50,40,30,20,10], answers:["This Is America","Redbone","Heartbeat","3005","Sober"], found:[] },
+  { cat:"Contemporary", q:"Name a Post Malone song.", pts:[50,40,30,20,10], answers:["Congratulations","Rockstar","Sunflower","Circles","I Fall Apart"], found:[] },
+
+  // ── TRIVIA / GENERAL ──
+  { cat:"Music Trivia", q:"Name a Grammy Award category.", pts:[50,40,30,20,10], answers:["Album of the Year","Song of the Year","Best Rap Album","Record of the Year","Best New Artist"], found:[] },
+  { cat:"Music Trivia", q:"Name an album that went Diamond (10 million copies).", pts:[50,40,30,20,10], answers:["Thriller","Back in Black","The Bodyguard","Rumours","Come On Over"], found:[] },
+  { cat:"Music Trivia", q:"Name a famous music festival.", pts:[50,40,30,20,10], answers:["Coachella","Essence Festival","Rolling Loud","BET Experience","Lollapalooza"], found:[] },
+  { cat:"Music Trivia", q:"Name a hip hop city known for its rap scene.", pts:[50,40,30,20,10], answers:["New York","Los Angeles","Atlanta","Houston","Detroit"], found:[] },
+  { cat:"Music Trivia", q:"Name a music streaming service.", pts:[50,40,30,20,10], answers:["Spotify","Apple Music","Tidal","Amazon Music","YouTube Music"], found:[] },
+  { cat:"Music Trivia", q:"Name a hip hop movie or documentary.", pts:[50,40,30,20,10], answers:["8 Mile","Straight Outta Compton","All Eyez on Me","The Get Down","Hip Hop Evolution"], found:[] },
+  { cat:"Music Trivia", q:"Name an iconic music video director.", pts:[50,40,30,20,10], answers:["Hype Williams","Spike Jonze","Michel Gondry","Director X","Dave Meyers"], found:[] },
+  { cat:"Music Trivia", q:"Name something you'd see at a hip hop concert.", pts:[50,40,30,20,10], answers:["DJ","Hype man","Smoke","Crowd surfing","Gold chains"], found:[] },
+  { cat:"Music Trivia", q:"Name a rapper turned actor.", pts:[50,40,30,20,10], answers:["Ice Cube","Will Smith","Common","Ludacris","Queen Latifah"], found:[] },
+  { cat:"Music Trivia", q:"Name an artist who won the BET Hip Hop Award.", pts:[50,40,30,20,10], answers:["Kendrick Lamar","Drake","Jay-Z","Cardi B","Nicki Minaj"], found:[] },
+  { cat:"Music Trivia", q:"Name a music producer from the 90s or 2000s.", pts:[50,40,30,20,10], answers:["Timbaland","Pharrell","Kanye West","Swizz Beatz","DJ Premier"], found:[] },
+  { cat:"Music Trivia", q:"Name a classic music sample used in hip hop.", pts:[50,40,30,20,10], answers:["Amen Break","Think Break","Apache","Funky Drummer","The Worm"], found:[] },
+  { cat:"Music Trivia", q:"Name a song with a famous music video choreography.", pts:[50,40,30,20,10], answers:["Single Ladies","Thriller","Candy","Cha Cha Slide","In My Feelings"], found:[] },
+  { cat:"Music Trivia", q:"Name a rap group from the late 80s or early 90s.", pts:[50,40,30,20,10], answers:["NWA","Geto Boys","Jungle Brothers","De La Soul","Black Sheep"], found:[] },
+  { cat:"Music Trivia", q:"Name an artist who died too young.", pts:[50,40,30,20,10], answers:["Tupac","Biggie","Aaliyah","Left Eye","Mac Miller"], found:[] },
+
+  // ── More R&B ──
+  { cat:"R&B", q:"Name a song by Toni Braxton.", pts:[50,40,30,20,10], answers:["Unbreak My Heart","Breathe Again","You're Makin Me High","He Wasn't Man Enough","Seven Whole Days"], found:[] },
+  { cat:"R&B", q:"Name a song by Erykah Badu.", pts:[50,40,30,20,10], answers:["Bag Lady","On and On","Tyrone","Next Lifetime","Otherside of the Game"], found:[] },
+  { cat:"R&B", q:"Name an R&B artist known for their falsetto.", pts:[50,40,30,20,10], answers:["Maxwell","D'Angelo","Brian McKnight","R Kelly","Ginuwine"], found:[] },
+  { cat:"R&B", q:"Name a song by Lauryn Hill.", pts:[50,40,30,20,10], answers:["Doo Wop","Ex Factor","Everything is Everything","To Zion","Lost Ones"], found:[] },
+  { cat:"R&B", q:"Name a Tank song.", pts:[50,40,30,20,10], answers:["When We","Maybe I Deserve","Please Don't Go","I Can't Make You Love Me","Sex Music"], found:[] },
+
+  // ── More Hip Hop ──
+  { cat:"Hip Hop", q:"Name a Nicki Minaj hit.", pts:[50,40,30,20,10], answers:["Super Bass","Anaconda","Starships","Only","Monster"], found:[] },
+  { cat:"Hip Hop", q:"Name a song by A$AP Rocky.", pts:[50,40,30,20,10], answers:["Praise the Lord","Goldie","F**kin Problems","Fashion Killa","LSD"], found:[] },
+  { cat:"Hip Hop", q:"Name a Big Sean song.", pts:[50,40,30,20,10], answers:["I Don't F**k With You","Bounce Back","Blessings","One Man Can Change the World","Moves"], found:[] },
+  { cat:"Hip Hop", q:"Name a song by Wiz Khalifa.", pts:[50,40,30,20,10], answers:["Black and Yellow","See You Again","Work Hard Play Hard","Young Wild and Free","Roll Up"], found:[] },
+  { cat:"Hip Hop", q:"Name a Meek Mill song.", pts:[50,40,30,20,10], answers:["All Eyes on You","Dreams and Nightmares","Going Bad","Cold Hearted","Amen"], found:[] },
+
+  // ── More Old School ──
+  { cat:"Old School", q:"Name a classic B-boy anthem.", pts:[50,40,30,20,10], answers:["Apache","Good Times","The Breaks","Rock Steady","It's Like That"], found:[] },
+  { cat:"Old School", q:"Name a classic mixtape host.", pts:[50,40,30,20,10], answers:["DJ Clue","DJ Drama","Don Cannon","DJ Whoo Kid","Kid Capri"], found:[] },
+  { cat:"Old School", q:"Name a graffiti writer associated with hip hop.", pts:[50,40,30,20,10], answers:["Taki 183","Futura","Seen","Cope2","Lady Pink"], found:[] },
+
+  // ── Bonus MJ ──
+  { cat:"Michael Jackson", q:"Name a fact about Michael Jackson.", pts:[50,40,30,20,10], answers:["Moonwalk creator","Guinness records","Thriller best-selling album","Neverland Ranch","Vitiligo"], found:[] },
+
+  // ── Bonus Prince ──
+  { cat:"Funk", q:"Name a Prince album.", pts:[50,40,30,20,10], answers:["Purple Rain","Sign o the Times","Around the World in a Day","1999","Dirty Mind"], found:[] },
+
+  // ── More Contemporary ──
+  { cat:"Contemporary", q:"Name a song by Lil Nas X.", pts:[50,40,30,20,10], answers:["Old Town Road","MONTERO","Industry Baby","Panini","That's What I Want"], found:[] },
+  { cat:"Contemporary", q:"Name a song by Doja Cat.", pts:[50,40,30,20,10], answers:["Say So","Kiss Me More","Need to Know","Streets","Planet Her"], found:[] },
+  { cat:"Contemporary", q:"Name a song by Summer Walker.", pts:[50,40,30,20,10], answers:["Girls Need Love","Over It","Come Thru","Playing Games","No Love"], found:[] },
+  { cat:"Contemporary", q:"Name a Giveon song.", pts:[50,40,30,20,10], answers:["Heartbreak Anniversary","Stuck on You","Like I Want You","For Tonight","Lie Again"], found:[] },
+
+  // ── Bonus ──
+  { cat:"Music Trivia", q:"Name something that makes a great R&B slow jam.", pts:[50,40,30,20,10], answers:["Soulful vocals","Smooth beat","Candles","Falsetto","Drum machine"], found:[] },
+  { cat:"Music Trivia", q:"Name a word that describes old school hip hop fashion.", pts:[50,40,30,20,10], answers:["Timberlands","Kangol","Shell toe Adidas","Dookie rope chain","Bucket hat"], found:[] },
+  { cat:"Music Trivia", q:"Name a classic hip hop phrase or slang.", pts:[50,40,30,20,10], answers:["Word","Dope","Fresh","Ill","Fly"], found:[] },
+  { cat:"Hip Hop", q:"Name a song with a legendary ad-lib.", pts:[50,40,30,20,10], answers:["In Da Club","HUMBLE","Jumpman","Bad and Boujee","Big Poppa"], found:[] },
+  { cat:"R&B", q:"Name a neo-soul artist.", pts:[50,40,30,20,10], answers:["Erykah Badu","D'Angelo","Maxwell","Jill Scott","Musiq Soulchild"], found:[] },
+  { cat:"Music Trivia", q:"Name a record label famous in hip hop history.", pts:[50,40,30,20,10], answers:["Def Jam","Death Row","Bad Boy","Cash Money","Young Money"], found:[] },
+  { cat:"Old School", q:"Name a Beastie Boys song.", pts:[50,40,30,20,10], answers:["Fight for Your Right","Sabotage","Intergalactic","Sure Shot","No Sleep Till Brooklyn"], found:[] },
+  { cat:"Motown", q:"Name a Lionel Richie hit.", pts:[50,40,30,20,10], answers:["All Night Long","Hello","Dancing on the Ceiling","Say You Say Me","Endless Love"], found:[] },
+  { cat:"R&B", q:"Name an 112 song.", pts:[50,40,30,20,10], answers:["Peaches and Cream","Only You","Cupid","Dance With Me","It's Over Now"], found:[] },
+];
+
+// ═══════════════════════════════════════════════════════════
+// GAME STATE
+// ═══════════════════════════════════════════════════════════
+let gameActive = false;
+let currentQ = null;
+let qIndex = 0;
+let scores = {};
+let usedIndexes = [];
+let showingRules = false;
+let showingScores = false;
+let currentStreak = { user: '', count: 0 };
+let answerRevealCount = 0;
+
+const TWITCH_HOST = "the_dailygroove_";
+
+// ── DOM refs ──
+const $overlay      = document.getElementById('overlay');
+const $scoreboard   = document.getElementById('scoreboard');
+const $status       = document.getElementById('status-bar');
+const $rulesPanel   = document.getElementById('rules-panel');
+const $winnerBanner = document.getElementById('winner-banner');
+const $correctFlash = document.getElementById('correct-flash');
+const $cmdGuide     = document.getElementById('cmd-guide');
+const $idle         = document.getElementById('idle-screen');
+const $streakBadge  = document.getElementById('streak-badge');
+const $streakTxt    = document.getElementById('streak-txt');
+
+// ═══════════════════════════════════════════════════════════
+// TWITCH CHAT COMMAND PARSER
+// This listens to keyboard shortcut simulated commands for demo.
+// In StreamElements / Streamlabs: point the chat bot to call
+// these functions via overlay URL params or websocket.
+// ═══════════════════════════════════════════════════════════
+
+function parseCommand(user, message) {
+  const msg = message.trim().toLowerCase();
+  const raw = message.trim();
+
+  if (msg === '!feud') { cmdFeud(); return; }
+  if (msg === '!rules') { cmdRules(); return; }
+  if (msg === '!scores') { cmdScores(); return; }
+  if (msg === '!skip' && user === TWITCH_HOST) { cmdSkip(); return; }
+  if (msg === '!reveal' && user === TWITCH_HOST) { cmdReveal(); return; }
+  if (msg === '!end' && user === TWITCH_HOST) { cmdEnd(); return; }
+  if (msg === '!reset' && user === TWITCH_HOST) { cmdReset(); return; }
+  if (msg.startsWith('!guess ')) {
+    const answer = raw.slice(7).trim();
+    handleGuess(user, answer);
+    return;
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+// COMMANDS
+// ═══════════════════════════════════════════════════════════
+
+function cmdFeud() {
+  if (gameActive) { setStatus('⚠️ A round is already active! Type !guess to answer.'); return; }
+  hideAll();
+  startNewQuestion();
+}
+
+function cmdRules() {
+  hideAll();
+  $rulesPanel.style.display = showingRules ? 'none' : 'flex';
+  showingRules = !showingRules;
+  if (showingRules) setTimeout(() => { $rulesPanel.style.display = 'none'; showingRules = false; }, 12000);
+}
+
+function cmdScores() {
+  renderScoreboard();
+  $scoreboard.style.display = $scoreboard.style.display === 'flex' ? 'none' : 'flex';
+  showingScores = !showingScores;
+}
+
+function cmdSkip() {
+  if (!gameActive) { setStatus('No active round to skip.'); return; }
+  revealAll();
+  setTimeout(() => { gameActive = false; setStatus('Question skipped. Type !feud for next one!'); }, 2000);
+}
+
+function cmdReveal() {
+  if (!gameActive) return;
+  revealAll();
+  setTimeout(() => { gameActive = false; }, 1500);
+}
+
+function cmdEnd() {
+  gameActive = false;
+  showWinner();
+}
+
+function cmdReset() {
+  gameActive = false;
+  scores = {};
+  usedIndexes = [];
+  qIndex = 0;
+  currentQ = null;
+  hideAll();
+  $overlay.style.display = 'none';
+  $idle.style.display = 'flex';
+  setStatus('Game reset! Type !feud to start fresh. 🎵');
+  setTimeout(() => { $status.style.display = 'none'; }, 4000);
+}
+
+// ═══════════════════════════════════════════════════════════
+// QUESTION LOGIC
+// ═══════════════════════════════════════════════════════════
+
+function startNewQuestion() {
+  if (usedIndexes.length >= ALL_QUESTIONS.length) {
+    setStatus('All questions used! Type !reset to play again.');
+    return;
+  }
+
+  let idx;
+  do { idx = Math.floor(Math.random() * ALL_QUESTIONS.length); }
+  while (usedIndexes.includes(idx));
+  usedIndexes.push(idx);
+  qIndex++;
+
+  currentQ = JSON.parse(JSON.stringify(ALL_QUESTIONS[idx]));
+  currentQ.found = [];
+  answerRevealCount = 0;
+  gameActive = true;
+
+  $idle.style.display = 'none';
+  $winnerBanner.style.display = 'none';
+
+  document.getElementById('q-category').textContent = currentQ.cat;
+  document.getElementById('q-number').textContent = `Q ${qIndex} / ${ALL_QUESTIONS.length}`;
+  document.getElementById('q-points-badge').textContent = `${currentQ.pts[0]} PTS TOP`;
+  document.getElementById('question-text').textContent = currentQ.q;
+
+  buildAnswerSlots();
+
+  $overlay.style.display = 'flex';
+  $overlay.style.animation = 'none';
+  $overlay.offsetHeight;
+  $overlay.style.animation = '';
+
+  $cmdGuide.style.display = 'flex';
+  renderScoreboard();
+
+  setStatus(`🎵 New question! Type !guess [answer] to play!`);
+  setTimeout(() => { $status.style.display = 'none'; }, 5000);
+}
+
+function buildAnswerSlots() {
+  const grid = document.getElementById('answers-grid');
+  grid.innerHTML = '';
+  currentQ.answers.forEach((ans, i) => {
+    const slot = document.createElement('div');
+    slot.className = 'answer-slot';
+    slot.id = `slot-${i}`;
+    slot.innerHTML = `
+      <span class="answer-num">${i+1}</span>
+      <div style="flex:1;display:flex;flex-direction:column;">
+        <span class="answer-text">▢ ▢ ▢ ▢ ▢</span>
+        <span class="answer-who"></span>
+      </div>
+      <span class="answer-pts">+${currentQ.pts[i] || 5} PTS</span>
+    `;
+    grid.appendChild(slot);
+  });
+}
+
+function handleGuess(user, guessRaw) {
+  if (!gameActive || !currentQ) return;
+
+  const guess = normalizeAnswer(guessRaw);
+
+  for (let i = 0; i < currentQ.answers.length; i++) {
+    if (currentQ.found.includes(i)) continue;
+    const correct = normalizeAnswer(currentQ.answers[i]);
+    if (fuzzyMatch(guess, correct)) {
+      revealAnswer(i, user);
+      awardPoints(user, currentQ.pts[i] || 5);
+      updateStreak(user);
+      checkAllRevealed();
+      return;
+    }
+  }
+}
+
+function revealAnswer(index, user) {
+  const slot = document.getElementById(`slot-${index}`);
+  if (!slot) return;
+  currentQ.found.push(index);
+  answerRevealCount++;
+
+  slot.querySelector('.answer-text').textContent = currentQ.answers[index];
+  slot.querySelector('.answer-who').textContent = `👤 ${user}`;
+  slot.querySelector('.answer-pts').textContent = `+${currentQ.pts[index] || 5}`;
+  slot.classList.add('revealed');
+
+  showCorrectFlash();
+  renderScoreboard();
+  setStatus(`✅ ${user} got it! +${currentQ.pts[index] || 5} pts`);
+  setTimeout(() => { $status.style.display = 'none'; }, 3500);
+}
+
+function revealAll() {
+  if (!currentQ) return;
+  for (let i = 0; i < currentQ.answers.length; i++) {
+    if (!currentQ.found.includes(i)) {
+      const slot = document.getElementById(`slot-${i}`);
+      if (!slot) continue;
+      slot.querySelector('.answer-text').textContent = currentQ.answers[i];
+      slot.querySelector('.answer-pts').textContent = `+${currentQ.pts[i] || 5}`;
+      slot.classList.add('revealed');
+    }
+  }
+}
+
+function checkAllRevealed() {
+  if (currentQ.found.length >= currentQ.answers.length) {
+    gameActive = false;
+    setStatus('🎉 All answers found! Type !feud for the next question!');
+    setTimeout(() => { $status.style.display = 'none'; }, 6000);
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+// SCORING
+// ═══════════════════════════════════════════════════════════
+
+function awardPoints(user, pts) {
+  if (!scores[user]) scores[user] = 0;
+  scores[user] += pts;
+  renderScoreboard();
+}
+
+function renderScoreboard() {
+  const list = document.getElementById('scores-list');
+  list.innerHTML = '';
+  const sorted = Object.entries(scores).sort((a,b) => b[1]-a[1]).slice(0,10);
+  if (!sorted.length) {
+    list.innerHTML = '<div style="color:rgba(255,255,255,0.4);font-size:13px;padding:8px 10px;">No scores yet...</div>';
+    $scoreboard.style.display = 'flex';
+    return;
+  }
+  sorted.forEach(([name, pts], i) => {
+    const row = document.createElement('div');
+    row.className = 'score-row';
+    row.innerHTML = `
+      <span class="score-rank">${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</span>
+      <span class="score-name">${name}</span>
+      <span class="score-pts">${pts}</span>
+    `;
+    list.appendChild(row);
+  });
+  $scoreboard.style.display = 'flex';
+}
+
+// ═══════════════════════════════════════════════════════════
+// WINNER
+// ═══════════════════════════════════════════════════════════
+
+function showWinner() {
+  const sorted = Object.entries(scores).sort((a,b) => b[1]-a[1]);
+  $overlay.style.display = 'none';
+  $rulesPanel.style.display = 'none';
+  if (!sorted.length) { setStatus('No scores recorded. Type !feud to play!'); return; }
+  const [name, pts] = sorted[0];
+  document.getElementById('winner-name').textContent = name;
+  document.getElementById('winner-score').textContent = `${pts} POINTS`;
+  $winnerBanner.style.display = 'flex';
+  renderScoreboard();
+  setStatus('🏆 Game Over! Thanks for playing Music Feud on the_dailygroove_!');
+}
+
+// ═══════════════════════════════════════════════════════════
+// STREAK
+// ═══════════════════════════════════════════════════════════
+
+function updateStreak(user) {
+  if (currentStreak.user === user) {
+    currentStreak.count++;
+  } else {
+    currentStreak.user = user;
+    currentStreak.count = 1;
+  }
+  if (currentStreak.count >= 3) {
+    $streakTxt.textContent = `${user} on a ${currentStreak.count}x STREAK!`;
+    $streakBadge.style.display = 'block';
+    setTimeout(() => { $streakBadge.style.display = 'none'; }, 5000);
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════════════════════
+
+function normalizeAnswer(str) {
+  return str.toLowerCase()
+    .replace(/[^a-z0-9 ]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function fuzzyMatch(a, b) {
+  if (a === b) return true;
+  if (a.includes(b) || b.includes(a)) return true;
+  const wordsA = a.split(' ');
+  const wordsB = b.split(' ');
+  const shared = wordsA.filter(w => w.length > 3 && wordsB.includes(w));
+  return shared.length >= Math.min(wordsA.length, wordsB.length) * 0.6;
+}
+
+function setStatus(msg) {
+  $status.textContent = msg;
+  $status.style.display = 'block';
+}
+
+function showCorrectFlash() {
+  $correctFlash.style.display = 'block';
+  $correctFlash.style.animation = 'none';
+  $correctFlash.offsetHeight;
+  $correctFlash.style.animation = 'flashAnim 1.2s ease forwards';
+  setTimeout(() => { $correctFlash.style.display = 'none'; }, 1300);
+}
+
+function hideAll() {
+  $rulesPanel.style.display = 'none';
+  $winnerBanner.style.display = 'none';
+  showingRules = false;
+}
+
+// ═══════════════════════════════════════════════════════════
+// DEMO SIMULATION (keyboard shortcuts for testing)
+// ═══════════════════════════════════════════════════════════
+
+const demoUsers = ['CoolViewer99','GrooveQueen','HipHopFan42','SoulSister_T','BeatDropperX','NightOwlBob','WavyDayze','MelodyCat'];
+
+function simGuess() {
+  if (!gameActive || !currentQ) return;
+  for (let i = 0; i < currentQ.answers.length; i++) {
+    if (!currentQ.found.includes(i)) {
+      const user = demoUsers[Math.floor(Math.random() * demoUsers.length)];
+      handleGuess(user, currentQ.answers[i]);
+      return;
+    }
+  }
+  setStatus('All answers revealed!');
+}
+
+document.addEventListener('keydown', (e) => {
+  switch(e.key) {
+    case 'F1': parseCommand('the_dailygroove_', '!feud'); break;
+    case 'F2': simGuess(); break;
+    case 'F3': parseCommand('the_dailygroove_', '!reveal'); break;
+    case 'F4': parseCommand('the_dailygroove_', '!scores'); break;
+    case 'F5': parseCommand('the_dailygroove_', '!rules'); break;
+    case 'F6': parseCommand('the_dailygroove_', '!end'); break;
+    case 'F7': parseCommand('the_dailygroove_', '!skip'); break;
+    case 'F8': parseCommand('the_dailygroove_', '!reset'); break;
+  }
+});
+
+// ── STREAM ELEMENTS URL PARAM PARSING ──
+// Add ?cmd=feud&user=viewer1 to the URL for SE integration
+const urlParams = new URLSearchParams(window.location.search);
+if (urlParams.get('cmd')) {
+  const u = urlParams.get('user') || 'viewer';
+  const m = '!' + urlParams.get('cmd') + (urlParams.get('answer') ? ' ' + urlParams.get('answer') : '');
+  setTimeout(() => parseCommand(u, m), 500);
+}
+
+// Expose globally for SE custom widget integration
+window.MusicFeud = { parseCommand, cmdFeud, cmdRules, cmdScores, cmdSkip, cmdReveal, cmdEnd, cmdReset, simGuess };
+</script>
+</body>
+</html>
